@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Creator & Indie Developer</title>
+  <meta name="description" content="Personal portfolio and link-in-bio for Alex Rivera, an indie developer and digital creator." />
+
+  <!-- ===================================================================
+       TAILWIND CSS (via CDN — no build step required)
+       Docs: https://tailwindcss.com/docs/installation/play-cdn
+  ==================================================================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config — enable class-based dark mode + custom font family
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Inline styles for the "Copied!" toast bubble animation -->
+  <style>
+    /* Prevent the theme flash on reload — handled by the inline script below too */
+    html { scroll-behavior: smooth; }
+    /* Toast bubble pop animation */
+    @keyframes pop-in {
+      0%   { transform: translateY(10px) scale(0.9); opacity: 0; }
+      40%  { transform: translateY(0)    scale(1.05); opacity: 1; }
+      70%  { transform: translateY(0)    scale(0.98); }
+      100% { transform: translateY(0)    scale(1);    opacity: 1; }
+    }
+    .toast-pop { animation: pop-in 0.35s ease-out forwards; }
+    /* Bento card hover lift */
+    .bento-card {
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.35s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-6px);
+    }
+    /* Modal backdrop fade */
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scale-in { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    #modal-backdrop { animation: fade-in 0.2s ease-out; }
+    #modal-panel    { animation: scale-in 0.25s ease-out; }
+  </style>
+
+  <!-- ===================================================================
+       THEME BOOTSTRAP — run before paint to avoid a white flash
+       Reads saved preference from localStorage (default: dark).
+  ==================================================================== -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const useDark = saved ? saved === 'dark' : !prefersLight;
+        document.documentElement.classList.toggle('dark', useDark);
+      } catch (e) {
+        /* localStorage blocked — fall back to the default dark class on <html> */
+      }
+    })();
+  </script>
+</head>
+
+<body class="font-sans antialiased bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- =================== NAV / TOP BAR =================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/70 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#" class="text-sm font-bold tracking-tight">alexrivera<span class="text-indigo-500">.dev</span></a>
+
+      <!-- ====== DARK / LIGHT MODE TOGGLE ====== -->
+      <!-- Switches theme and saves the choice to localStorage -->
+      <button id="theme-toggle"
+              aria-label="Toggle dark mode"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <!-- Sun icon (shown in dark mode, click to go light) -->
+        <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/>
+          <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <!-- Moon icon (shown in light mode, click to go dark) -->
+        <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =================== MAIN BENTO GRID =================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 auto-rows-[minmax(160px,auto)]">
+
+      <!-- ============================================================
+           1) PROFILE CARD — spans 2 cols on desktop
+           👤 EDIT YOUR NAME, TITLE, BIO & AVATAR BELOW
+      ============================================================ -->
+      <section class="bento-card col-span-1 sm:col-span-2 row-span-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col">
+        <div class="flex items-start gap-5">
+          <!-- Avatar — replace src with your own image in /assets or a URL -->
+          <img src="https://api.dicebear.com/7.x/initials/svg?seed=Alex%20Rivera&backgroundColor=6366f1&textColor=ffffff"
+               alt="Alex Rivera avatar"
+               class="w-20 h-20 rounded-full ring-4 ring-indigo-500/30 object-cover" />
+          <div class="flex-1 min-w-0">
+            <!-- ✏️ YOUR NAME -->
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Alex Rivera</h1>
+            <!-- ✏️ YOUR ROLE TAGS -->
+            <div class="mt-2 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">Indie Developer</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Digital Creator</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✏️ YOUR SHORT BIO -->
+        <p class="mt-6 text-slate-600 dark:text-slate-300 leading-relaxed">
+          I build minimalist digital products and write about indie hacking, design systems, and shipping fast.
+          Currently focused on developer tools and beautifully crafted SaaS landing pages.
+        </p>
+
+        <!-- 🔗 SOCIAL LINKS — replace href with your own profiles -->
+        <div class="mt-auto pt-6 flex items-center gap-3">
+          <!-- X (Twitter) -->
+          <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="X / Twitter"
+             class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 hover:text-indigo-500 transition-colors">
+            <svg class="w-4.5 h-4.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.03l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- GitHub -->
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"
+             class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 hover:text-indigo-500 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.75.11 3.05.75.81 1.2 1.84 1.2 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.08.78 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"
+             class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 hover:text-indigo-500 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 00-.88-1.35 3.6 3.6 0 00-1.35-.88c-.41-.16-1.03-.35-2.17-.4-1.24-.06-1.59-.07-4.74-.07zm0 2.76a5.46 5.46 0 110 10.92 5.46 5.46 0 010-10.92zm0 9a3.54 3.54 0 100-7.08 3.54 3.54 0 000 7.08zm6.95-9.22a1.28 1.28 0 11-2.56 0 1.28 1.28 0 012.56 0z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"
+             class="w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 hover:text-indigo-500 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           5) STATUS / LOCATION WIDGET
+           ✏️ EDIT YOUR STATUS & LOCATION BELOW
+      ============================================================ -->
+      <section class="bento-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between">
+        <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+          <span>Status</span>
+        </div>
+        <div class="mt-3">
+          <!-- ✏️ YOUR CURRENT STATUS -->
+          <p class="text-lg font-semibold flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Available for freelance
+          </p>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.66 16.66L12 22.36l-5.66-5.7a8 8 0 1111.32 0z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            San Francisco, CA
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4) QUICK CONTACT — COPY EMAIL CARD
+           ✏️ EDIT YOUR EMAIL BELOW (two places: data-email + display)
+      ============================================================ -->
+      <section class="bento-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between">
+        <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4z" opacity="0"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          <span>Email</span>
+        </div>
+        <div class="mt-3">
+          <!-- ✏️ YOUR EMAIL -->
+          <p id="email-text" data-email="hello@alexrivera.dev" class="text-base font-semibold break-all">hello@alexrivera.dev</p>
+          <button id="copy-email-btn"
+                  class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-500 text-white hover:bg-indigo-600 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy email
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           2) PROJECTS & PRODUCTS GRID — 4 Bento cards
+           ✏️ EDIT EACH CARD'S TITLE, TAGS, LINK & MODAL CONTENT
+           Cards use data-modal for the detail popup, or data-href for
+           a direct external link.
+      ============================================================ -->
+
+      <!-- Project 1 — large feature card (spans 2 cols) -->
+      <article class="bento-card col-span-1 sm:col-span-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-indigo-500 to-violet-600 text-white p-6 flex flex-col justify-between cursor-pointer"
+               data-modal="project-1">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-white/70">Featured</div>
+          <h3 class="mt-2 text-2xl font-bold">SwiftFile &amp; PDF Toolkit</h3>
+          <p class="mt-2 text-white/80 text-sm leading-relaxed">100% offline Windows desktop utility to merge/split PDFs, compress images, and batch-rename files in seconds.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs rounded-full bg-white/20">Python</span>
+          <span class="px-2.5 py-1 text-xs rounded-full bg-white/20">Desktop App</span>
+          <span class="px-2.5 py-1 text-xs rounded-full bg-white/20">Offline</span>
+        </div>
+      </article>
+
+      <!-- Project 2 — direct external link card -->
+      <article class="bento-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between cursor-pointer"
+               data-href="https://gumroad.com">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">Digital Product</div>
+          <h3 class="mt-2 text-lg font-bold">Minimal UI Pack</h3>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">120 hand-crafted Figma components.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs rounded-full bg-pink-100 text-pink-700 dark:bg-pink-500/15 dark:text-pink-300">Figma</span>
+          <span class="px-2.5 py-1 text-xs rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">$29</span>
+        </div>
+      </article>
+
+      <!-- Project 3 — modal card -->
+      <article class="bento-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between cursor-pointer"
+               data-modal="project-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">Open Source</div>
+          <h3 class="mt-2 text-lg font-bold">Glowty — Static Site Gen</h3>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Blazing-fast Markdown sites.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Go</span>
+          <span class="px-2.5 py-1 text-xs rounded-full bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300">MIT</span>
+        </div>
+      </article>
+
+      <!-- Project 4 — modal card, wide -->
+      <article class="bento-card col-span-1 sm:col-span-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between cursor-pointer"
+               data-modal="project-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">Writing</div>
+          <h3 class="mt-2 text-xl font-bold">The Indie Compass — Newsletter</h3>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Weekly notes on building and launching indie products. 4,200+ subscribers.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs rounded-full bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">Substack</span>
+          <span class="px-2.5 py-1 text-xs rounded-full bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">Newsletter</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="mt-10 text-center text-sm text-slate-400">
+      <p>&copy; <span id="year">2026</span> Alex Rivera. Built with HTML, Tailwind CSS &amp; vanilla JS.</p>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       PROJECT DETAIL MODAL
+       Content is injected by JS based on the data-modal id.
+       ✏️ Edit the projectDetails object in the script below.
+  ============================================================ -->
+  <div id="modal-root" class="hidden fixed inset-0 z-50 grid place-items-center p-4">
+    <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div id="modal-panel" class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+      <button id="modal-close" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 grid place-items-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       "COPIED TO CLIPBOARD!" TOAST BUBBLE
+  ============================================================ -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-500/30">
+    ✓ Copied to clipboard!
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT — theme toggle, copy email, modal, year
+       All vanilla JS, no dependencies.
+  ============================================================ -->
+  <script>
+    /* ----- 1. DARK / LIGHT MODE TOGGLE ----- */
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    /* ----- 2. COPY EMAIL TO CLIPBOARD ----- */
+    const copyBtn   = document.getElementById('copy-email-btn');
+    const emailEl   = document.getElementById('email-text');
+    const toast     = document.getElementById('toast');
+
+    copyBtn.addEventListener('click', async () => {
+      const email = emailEl.getAttribute('data-email');
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = email; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      showToast();
+    });
+
+    function showToast() {
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-pop');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-pop');
+      }, 2000);
+    }
+
+    /* ----- 3. PROJECT DETAIL MODAL ----- */
+    /*
+       ✏️ EDIT YOUR PROJECT DETAILS HERE.
+       Each key matches a card's data-modal attribute.
+    */
+    const projectDetails = {
+      'project-1': {
+        title: 'SwiftFile & PDF Toolkit',
+        tag: 'Featured Product',
+        body: '100% offline Windows desktop utility to merge/split PDFs, compress images, and batch-rename files in seconds. No cloud, no upload — everything runs locally on your machine for maximum privacy and speed.',
+        tags: ['Python', 'Desktop App', 'Offline'],
+        link: 'https://swiftcraftlabs.gumroad.com/l/swiftfile-toolkit',
+        linkLabel: 'Get SwiftFile ($9) →',
+      },
+      'project-3': {
+        title: 'Glowty — Static Site Generator',
+        tag: 'Open Source',
+        body: 'Glowty is a minimalist static site generator written in Go. It compiles Markdown into a blazing-fast website in milliseconds. Perfect for blogs, documentation, and portfolio sites. Zero config required, but fully themeable when you need it.',
+        tags: ['Go', 'Markdown', 'CLI', 'MIT License'],
+        link: 'https://github.com',
+        linkLabel: 'View on GitHub →',
+      },
+      'project-4': {
+        title: 'The Indie Compass — Newsletter',
+        tag: 'Writing',
+        body: 'A weekly newsletter sharing actionable insights on building, launching, and growing indie products. Covers topics like pricing, landing pages, SEO, distribution, and the psychology of shipping. Join 4,200+ indie hackers and creators.',
+        tags: ['Substack', 'Newsletter', 'Weekly'],
+        link: 'https://substack.com',
+        linkLabel: 'Subscribe Free →',
+      },
+    };
+
+    const modalRoot    = document.getElementById('modal-root');
+    const modalContent = document.getElementById('modal-content');
+    const modalClose   = document.getElementById('modal-close');
+
+    document.querySelectorAll('[data-modal]').forEach(card => {
+      card.addEventListener('click', () => {
+        const key   = card.getAttribute('data-modal');
+        const data  = projectDetails[key];
+        if (!data) return;
+        modalContent.innerHTML = `
+          <span class="text-xs font-medium uppercase tracking-wider text-indigo-500">${data.tag}</span>
+          <h2 class="mt-2 text-2xl font-bold">${data.title}</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">${data.body}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            ${data.tags.map(t => `<span class="px-2.5 py-1 text-xs rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+          <a href="${data.link}" target="_blank" rel="noopener"
+             class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-500 text-white hover:bg-indigo-600 transition-colors">
+            ${data.linkLabel}
+          </a>`;
+        modalRoot.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // Direct external link cards
+    document.querySelectorAll('[data-href]').forEach(card => {
+      card.addEventListener('click', () => {
+        window.open(card.getAttribute('data-href'), '_blank', 'noopener');
+      });
+    });
+
+    function closeModal() {
+      modalRoot.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    modalClose.addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    /* ----- 4. AUTO YEAR IN FOOTER ----- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
